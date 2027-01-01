@@ -58,7 +58,8 @@
 // TODO Uncomment for the final version to hide all margin and inline notes.
 // #set-margin-note-defaults(hidden: true)
 
-#include "content/intro.typ"
+#include "content/10-intro.typ"
+#include "content/20-theory.typ"
 
 #bibliography("bibliography.yaml", style: "iso-690-2022-ciselne-odkazy-ntk-fixed.csl")
 
