@@ -9,6 +9,11 @@ For developer/user-friendly information, see the mod's repository.
 Happily built with [Typst](https://typst.app)
 using the official [BUT FIT Typst thesis template](https://typst.app/universe/package/but-fit-thesis) ❤️.
 
+This text uses the [citation style file](https://www.techlib.cz/en/85389-csn-iso-690-2022-citation-styles-for-zotero-and-mendeley)
+from the National Library of Technology,
+fixed by AI/Gemini to work with Typst's bibliography feature
+by removing the CSL-M extensions.
+
 ## Build
 
 Install the [Typst CLI](https://github.com/typst/typst) and run:

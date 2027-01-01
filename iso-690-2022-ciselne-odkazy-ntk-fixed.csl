@@ -74,34 +74,26 @@
     </names>
   </macro>
   <macro name="translator2">
-    <choose>
-      <if variable="translator">
-        <group delimiter=" ">
-          <text term="translator" form="short" text-case="capitalize-first"/>
-          <names variable="translator">
-            <name and="text" delimiter=", " delimiter-precedes-last="never">
-              <name-part name="family" text-case="uppercase"/>
-              <name-part name="given"/>
-            </name>
-          </names>
-        </group>
-      </if>
-    </choose>
+    <group delimiter=" ">
+      <text term="translator" form="short" text-case="capitalize-first"/>
+      <names variable="translator">
+        <name and="text" delimiter=", " delimiter-precedes-last="never">
+          <name-part name="family" text-case="uppercase"/>
+          <name-part name="given"/>
+        </name>
+      </names>
+    </group>
   </macro>
   <macro name="illustrator">
-    <choose>
-      <if variable="illustrator">
-        <group delimiter=" ">
-          <text term="illustrator" form="short" text-case="capitalize-first"/>
-          <names variable="illustrator">
-            <name and="text" delimiter=", " delimiter-precedes-last="never">
-              <name-part name="family" text-case="uppercase"/>
-              <name-part name="given"/>
-            </name>
-          </names>
-        </group>
-      </if>
-    </choose>
+    <group delimiter=" ">
+      <text term="illustrator" form="short" text-case="capitalize-first"/>
+      <names variable="illustrator">
+        <name and="text" delimiter=", " delimiter-precedes-last="never">
+          <name-part name="family" text-case="uppercase"/>
+          <name-part name="given"/>
+        </name>
+      </names>
+    </group>
   </macro>
   <macro name="responsability">
     <choose>
@@ -181,7 +173,7 @@
       <if variable="issued">
         <choose>
           <if is-uncertain-date="issued">
-            <text term="circa" form="short" suffix=" "/>
+            <text term="circa" form="short" suffix="&#160;"/>
           </if>
         </choose>
         <date variable="issued">
@@ -193,7 +185,7 @@
       <else-if variable="event-date">
         <choose>
           <if is-uncertain-date="event-date">
-            <text term="circa" form="short" suffix=" "/>
+            <text term="circa" form="short" suffix="&#160;"/>
           </if>
         </choose>
         <date variable="event-date">
@@ -280,22 +272,22 @@
   </macro>
   <macro name="localized-date-issued">
     <date variable="issued">
-      <date-part name="day" form="numeric" suffix=". "/>
+      <date-part name="day" form="numeric" suffix=".&#160;"/>
       <date-part name="month" suffix=" "/>
       <date-part name="year"/>
     </date>
   </macro>
   <macro name="localized-date-event">
     <date variable="event-date">
-      <date-part name="day" form="numeric" suffix=". "/>
-      <date-part name="month" suffix=" "/>
+      <date-part name="day" form="numeric" suffix=".&#160;"/>
+      <date-part name="month" suffix="&#160;"/>
       <date-part name="year"/>
     </date>
   </macro>
   <macro name="localized-date-submitted">
     <date variable="submitted">
-      <date-part name="day" form="numeric" suffix=". "/>
-      <date-part name="month" suffix=" "/>
+      <date-part name="day" form="numeric" suffix=".&#160;"/>
+      <date-part name="month" suffix="&#160;"/>
       <date-part name="year"/>
     </date>
   </macro>
@@ -304,7 +296,7 @@
       <if variable="issued">
         <choose>
           <if is-uncertain-date="issued">
-            <text term="circa" form="short" suffix=" "/>
+            <text term="circa" form="short" suffix="&#160;"/>
           </if>
         </choose>
         <text macro="localized-date-issued"/>
@@ -313,7 +305,7 @@
       <else-if variable="event-date">
         <choose>
           <if is-uncertain-date="event-date">
-            <text term="circa" form="short" suffix=" "/>
+            <text term="circa" form="short" suffix="&#160;"/>
           </if>
         </choose>
         <text macro="localized-date-event"/>
@@ -326,7 +318,7 @@
     </choose>
   </macro>
   <macro name="scale">
-    <group delimiter=" ">
+    <group delimiter="&#160;">
       <text term="scale" text-case="capitalize-first"/>
       <text variable="scale"/>
     </group>
@@ -335,7 +327,7 @@
     <choose>
       <if is-numeric="edition">
         <number variable="edition" form="ordinal"/>
-        <label prefix=" " variable="edition" form="short"/>
+        <label prefix="&#160;" variable="edition" form="short"/>
       </if>
       <else>
         <text variable="edition" form="long" text-case="capitalize-first"/>
@@ -372,16 +364,20 @@
         <choose>
           <if type="article-journal article-magazine article-newspaper" match="any">
             <choose>
-              <if variable="issued">
+              <if variable="issued" match="none">
+                <choose>
+                  <if variable="volume">
+                    <text variable="volume" font-weight="normal" prefix="Roč. "/>
+                    <text variable="issue" prefix="č. "/>
+                  </if>
+                  <else>
+                    <text variable="issue" prefix="Č. "/>
+                  </else>
+                </choose>
+              </if>
+              <else>
                 <text variable="volume" font-weight="normal" prefix="roč. "/>
                 <text variable="issue" prefix="č. "/>
-              </if>
-              <else-if variable="volume">
-                <text variable="volume" font-weight="normal" prefix="Roč. "/>
-                <text variable="issue" prefix="č. "/>
-              </else-if>
-              <else>
-                <text variable="issue" prefix="Č. "/>
               </else>
             </choose>
           </if>
@@ -458,13 +454,13 @@
   <macro name="page">
     <choose>
       <if type="book thesis manuscript" match="any">
-        <group delimiter=" ">
+        <group delimiter="&#160;">
           <text variable="number-of-pages"/>
           <text term="page" form="short"/>
         </group>
       </if>
       <else-if type="chapter paper-conference entry entry-dictionary entry-encyclopedia" match="any">
-        <group delimiter=" ">
+        <group delimiter="&#160;">
           <text term="page" form="short"/>
           <text variable="page"/>
         </group>
@@ -477,7 +473,7 @@
   <macro name="isbn">
     <choose>
       <if variable="ISBN">
-        <text variable="ISBN" prefix="ISBN "/>
+        <text variable="ISBN" prefix="ISBN&#160;"/>
       </if>
       <else>
         <text macro="issn"/>
@@ -485,19 +481,19 @@
     </choose>
   </macro>
   <macro name="issn">
-    <text variable="ISSN" prefix="ISSN "/>
+    <text variable="ISSN" prefix="ISSN&#160;"/>
   </macro>
   <macro name="url">
     <choose>
       <if variable="DOI">
         <group>
-          <text term="available at" suffix=": " text-case="capitalize-first"/>
+          <text term="available at" suffix=":&#160;" text-case="capitalize-first"/>
           <text variable="DOI" prefix="https://doi.org/"/>
         </group>
       </if>
       <else-if variable="URL">
         <group>
-          <text term="available at" suffix=": " text-case="capitalize-first"/>
+          <text term="available at" suffix=":&#160;" text-case="capitalize-first"/>
           <text variable="URL"/>
         </group>
       </else-if>
@@ -509,7 +505,7 @@
         <choose>
           <if match="all" variable="accessed">
             <group prefix="[" suffix="]">
-              <text term="accessed" form="short" suffix=" "/>
+              <text term="accessed" form="short" suffix="&#160;"/>
               <date variable="accessed">
                 <date-part name="year"/>
                 <date-part name="month" form="numeric-leading-zeros" prefix="-"/>
@@ -620,7 +616,7 @@
       <if variable="issued">
         <choose>
           <if is-uncertain-date="issued">
-            <text term="circa" form="short" suffix=" " text-case="capitalize-first"/>
+            <text term="circa" form="short" suffix="&#160;" text-case="capitalize-first"/>
           </if>
         </choose>
         <text macro="localized-date-issued"/>
@@ -630,7 +626,7 @@
       <else-if variable="event-date">
         <choose>
           <if is-uncertain-date="event-date">
-            <text term="circa" form="short" suffix=" " text-case="capitalize-first"/>
+            <text term="circa" form="short" suffix="&#160;" text-case="capitalize-first"/>
           </if>
         </choose>
         <text macro="localized-date-event"/>
@@ -647,7 +643,7 @@
       <if variable="issued">
         <choose>
           <if is-uncertain-date="issued">
-            <text term="circa" form="short" suffix=" " text-case="capitalize-first"/>
+            <text term="circa" form="short" suffix="&#160;" text-case="capitalize-first"/>
           </if>
         </choose>
         <date variable="issued">
@@ -659,7 +655,7 @@
       <else-if variable="event-date">
         <choose>
           <if is-uncertain-date="event-date">
-            <text term="circa" form="short" suffix=" " text-case="capitalize-first"/>
+            <text term="circa" form="short" suffix="&#160;" text-case="capitalize-first"/>
           </if>
         </choose>
         <date variable="event-date">
@@ -726,7 +722,7 @@
       <if match="any" variable="issued">
         <choose>
           <if match="any" is-uncertain-date="issued">
-            <text term="circa" form="short" text-case="capitalize-first" suffix=" "/>
+            <text term="circa" form="short" text-case="capitalize-first" suffix="&#160;"/>
           </if>
         </choose>
         <text macro="localized-date-issued"/>
@@ -752,7 +748,7 @@
             </choose>
           </if>
           <else>
-            <group delimiter=" ">
+            <group delimiter="&#160;">
               <label variable="locator" form="short"/>
               <text variable="locator" form="short"/>
             </group>
@@ -761,7 +757,7 @@
       </group>
     </layout>
   </citation>
-  <bibliography entry-spacing="1">
+  <bibliography entry-spacing="0">
     <sort>
       <key variable="citation-number"/>
     </sort>
@@ -1107,7 +1103,7 @@
                   <group prefix="Přihl. ">
                     <choose>
                       <if is-uncertain-date="submitted">
-                        <text term="circa" form="short" suffix=" "/>
+                        <text term="circa" form="short" suffix="&#160;"/>
                       </if>
                     </choose>
                     <text macro="localized-date-submitted"/>
