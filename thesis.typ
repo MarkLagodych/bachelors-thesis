@@ -13,8 +13,24 @@
   department: "UPGM",
   year: 2027,
   abstract: (
-    en: [The abstract in English.],
-    cs: [Abstrakt v češtině.],
+    en: [
+        The aim of this thesis is to implement a~modification for the game
+        Minecraft that extends the game world with procedurally generated
+        settlements.
+        The resulting modification is configurable and allows generating street
+        networks of various shapes and buildings with different architectural
+        features.
+        Also part of the thesis is the development of algorithms based on tensor
+        fields and L-systems for procedural generation.
+    ],
+    cs: [
+        Cílem této práce je implementovat modifikaci pro~hru Minecraft,
+        která rozšíří herní svět o~procedurálně generované osídlení.
+        Výsledná modifikace je konfigurovatelná a~umožňuje generovat silníční
+        sítě různého tvaru a budovy s různými architekturnými prvky.
+        Součástí práce je vývoj algoritmů na~základě tenzorových polí
+        a~L-systémů pro procedurální generování.
+    ],
   ),
   keywords: (
     en: [

@@ -21,3 +21,25 @@ tensor-field-street-modeling:
       location: New York, NY, USA
     issue: 3
     volume: 27
+
+l-system-city-modeling:
+  type: article
+  title: Procedural modeling of cities
+  author:
+  - Parish, Yoav I. H.
+  - Müller, Pascal
+  date: 2001
+  page-range: 301-308
+  url: https://doi.org/10.1145/383259.383292
+  serial-number:
+    doi: 10.1145/383259.383292
+    isbn: 158113374X
+  parent:
+    type: proceedings
+    title: Proceedings of the 28th Annual Conference on Computer Graphics and Interactive Techniques
+    publisher:
+      name: Association for Computing Machinery
+      location: New York, NY, USA
+    parent:
+      type: proceedings
+      title: SIGGRAPH '01
