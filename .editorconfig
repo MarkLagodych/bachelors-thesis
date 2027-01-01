@@ -14,3 +14,6 @@ indent_size = 2
 
 [{Makefile,*.mak,*.mk}]
 indent_style = tab
+
+[bib/iso-690-2022-numeric-ntk.csl]
+indent_size = 2

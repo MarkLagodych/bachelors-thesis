@@ -1,0 +1,23 @@
+tensor-field-street-modeling:
+  type: article
+  title: Interactive procedural street modeling
+  author:
+  - Chen, Guoning
+  - Esch, Gregory
+  - Wonka, Peter
+  - Müller, Pascal
+  - Zhang, Eugene
+  date: 2008-08
+  page-range: 1-10
+  url: https://doi.org/10.1145/1360612.1360702
+  serial-number:
+    doi: 10.1145/1360612.1360702
+    issn: 0730-0301
+  parent:
+    type: periodical
+    title: ACM Trans. Graph.
+    publisher:
+      name: Association for Computing Machinery
+      location: New York, NY, USA
+    issue: 3
+    volume: 27

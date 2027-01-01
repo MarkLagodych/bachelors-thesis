@@ -1,12 +1,12 @@
 #import "@preview/but-fit-thesis:0.1.0": appendix, fit-thesis
-#import "common.typ": *
+#import "content/_common.typ": *
 
 #show: fit-thesis.with(
   type: "bachelor",
   lang: "cs",
   title: (
-    en: [MINECRAFT MOD - SETTLEMENT GENERATION],
-    cs: [MINECRAFT MOD - GENEROVÁNÍ OSÍDLENÍ],
+    en: [Minecraft Mod - settlement generation],
+    cs: [Minecraft Mod - generování osídlení],
   ),
   author: (name: "Mark", surname: "Lagodych"),
   supervisor: (name: "Tomáš", surname: "Starka", before: "Ing."),
@@ -17,22 +17,34 @@
     cs: [Abstrakt v češtině.],
   ),
   keywords: (
-    en: [keyword, keyword, keyword],
-    cs: [klíčové slovo, klíčové slovo, klíčové slovo],
+    en: [
+        Minecraft, Fabric, Java,
+        tensor field, L-systems, procedural generation,
+        city, streets, street networks, buildings.
+    ],
+    cs: [
+        Minecraft, Fabric, Java,
+        tenzorové pole, L-systémy, procedurální generování,
+        město, ulice, uliční sítě, budovy.
+    ],
   ),
-  declaration: [I hereby declare that this thesis was prepared as an original work by the author under the supervision of … I have listed all the literary sources, publications and other sources, which were used during the preparation of this thesis.],
+  declaration: [
+    Prohlašuji, že jsem tuto bakalářskou práci vypracoval samostatně
+    pod~vedením pana Tomáše~Starky.
+    Uvedl jsem všechny literární prameny, publikace a~další zdroje, ze~kterých
+    jsem čerpal.
+    Pro jazykovou revizi technické zprávy jsem použil nástroj Gemini.
+    // TODO After finishing the program, write if AI was used.
+  ],
   // acknowledgement: [I would like to thank …],
 )
 
-// Uncomment for the final version to hide all margin and inline notes.
+// TODO Uncomment for the final version to hide all margin and inline notes.
 // #set-margin-note-defaults(hidden: true)
 
 #include "content/intro.typ"
 
-#bibliography(
-  ("bib/bibliography.yaml", "bib/sources.bib"),
-  style: "bib/iso-690-2022-numeric-ntk.csl",
-)
+#bibliography("bibliography.yaml", style: "iso-690-2022-ciselne-odkazy-ntk-fixed.csl")
 
 // Appendices: chapters after this line are "Appendix A", "Appendix B", …
 // #show: appendix
